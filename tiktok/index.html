@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista da Malu · TikTok Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: perfil no topo, busca fixa, produtos como cartões grandes com número em destaque. Paleta da Malu: rosa claro, marrom café (unha) e dourado (anel). */
+  :root{
+    color-scheme:light;
+    --bg:#f7ebe8;
+    --surface:#fffaf8;
+    --ink:#2a1714;
+    --muted:#7d625c;
+    --espresso:#3b1d17;
+    --gold:#c9a35a;
+    --line:#ecd8d2;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+
+  .top{position:relative;padding:40px 0 22px;display:grid;justify-items:center;gap:10px;text-align:center}
+  .top::before{content:"";position:absolute;inset:0 -16px auto;height:150px;background:linear-gradient(180deg,#ecd3cc,rgba(236,211,204,0));z-index:-1}
+  .ring{width:118px;height:118px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,var(--gold),#f1dcae,var(--gold),#9c7a3c,var(--gold))}
+  .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--surface);display:block}
+  h1{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.8px;line-height:1;text-wrap:balance;color:var(--espresso)}
+  .handle{font-size:14px;color:var(--muted);font-weight:500}
+  .bio{font-size:15.5px;line-height:1.5;max-width:34ch;color:var(--ink)}
+  .socials{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--espresso);text-decoration:none;font-size:13px;font-weight:700}
+  .chip svg{width:15px;height:15px}
+  .chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .finder{position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(var(--bg) 78%,rgba(247,235,232,0))}
+  .finder label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 7px 4px}
+  .field{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;transition:border-color .15s,box-shadow .15s}
+  .field:focus-within{border-color:var(--espresso);box-shadow:0 0 0 4px rgba(59,29,23,.08)}
+  .field span{font-family:var(--display);font-weight:800;color:var(--gold);font-size:18px}
+  #q{flex:1;border:0;background:transparent;padding:14px 0;font:inherit;font-size:16px;color:var(--ink);-webkit-text-fill-color:var(--ink);outline:none;min-width:0}
+  #q::placeholder{color:#b09892;-webkit-text-fill-color:#b09892}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px}
+  @media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(59,29,23,.35)}
+  .media{position:relative;aspect-ratio:1/1;background:#efe2de}
+  .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .num{position:absolute;left:12px;top:12px;background:var(--espresso);color:#fff;border-radius:14px;padding:6px 12px 7px;display:flex;align-items:baseline;gap:3px;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+  .num small{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+  .num b{font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+  .new{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--espresso);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .body h2{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.15;color:var(--espresso);text-wrap:balance}
+  .body p{font-size:14px;line-height:1.45;color:var(--muted)}
+  .specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .specs li{list-style:none;font-size:12px;font-weight:500;background:#f5e4df;color:var(--espresso);padding:4px 9px;border-radius:8px}
+  .btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--espresso);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 16px;border-radius:14px;margin-top:12px}
+  .btn:hover{background:#4d2820}
+  .empty{display:none;text-align:center;color:var(--muted);font-size:14.5px;padding:28px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;margin-top:6px}
+
+  .promo{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--espresso);color:#fff;text-decoration:none;border-radius:20px;padding:10px 16px 10px 10px;margin:4px 0 6px;box-shadow:0 10px 30px -18px rgba(59,29,23,.6)}
+  .promo img{width:96px;height:120px;object-fit:cover;border-radius:14px;display:block}
+  .promo small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .promo b{display:block;font-family:var(--display);font-size:20px;line-height:1.15;margin:3px 0 4px}
+  .promo span{font-size:13.5px;color:#ead9d3}
+  footer{margin-top:34px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted);max-width:46ch;margin-left:auto;margin-right:auto}
+  footer strong{color:var(--espresso)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="ring"><img src="malu.jpg" alt="Foto da Malu"></div>
+    <h1>Lista da Malu</h1>
+    <div class="handle">@listadamalu</div>
+    <p class="bio">Os achados que eu mostro no TikTok, todos no TikTok Shop. Toca no produto e compra direto no app.</p>
+  </header>
+
+  <div class="finder">
+    <label for="q">Procure o produto</label>
+    <div class="field"><span>⌕</span><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Ex.: relógio ou vestido"></div>
+  </div>
+
+  <main class="grid" id="list">
+    <article class="card" data-n="1" data-k="body manga longa ombro unico suplex blusa">
+      <div class="media">
+        <img src="08.jpg" alt="Body manga longa de um ombro só" loading="lazy">
+        <div class="num"><small>Nº</small><b>1</b></div>
+      </div>
+      <div class="body">
+        <h2>Body manga longa de um ombro só</h2>
+        <p>Body de suplex com uma manga só, que deixa o look de calça jeans com cara de produção. Nota 4,6 e mais de 6 mil vendidos.</p>
+        <ul class="specs"><li>Suplex</li><li>Um ombro só</li><li>Várias cores</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yU9t3ThM-s6se9/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="2" data-k="carregador celular turbo gan type c iphone">
+      <div class="media">
+        <img src="05.jpg" alt="Carregador turbo de 120W com 3 cabos" loading="lazy">
+        <div class="num"><small>Nº</small><b>2</b></div>
+      </div>
+      <div class="body">
+        <h2>Carregador turbo de 120W com 3 cabos</h2>
+        <p>Carregador GaN compacto com três saídas, incluindo Type-C e Lightning. Nota 4,7 e mais de 9 mil vendidos.</p>
+        <ul class="specs"><li>120W</li><li>3 entradas</li><li>4 cores</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yMQ9TF1V-gm9D3/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="3" data-k="ghk serum peptideo cobre skincare rosto">
+      <div class="media">
+        <img src="04.jpg" alt="Sérum GHK-Cu com peptídeo de cobre" loading="lazy">
+        <div class="num"><small>Nº</small><b>3</b></div>
+      </div>
+      <div class="body">
+        <h2>Sérum GHK-Cu com peptídeo de cobre</h2>
+        <p>Sérum de 30 ml com peptídeos de cobre, colágeno e ácido hialurônico. Nota 4,8 e mais de 150 mil vendidos.</p>
+        <ul class="specs"><li>30 ml</li><li>GHK-Cu 2,5%</li><li>Ácido hialurônico</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956y2HrN83U-kIJCt/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="4" data-k="saida de praia longa trico vestido verao">
+      <div class="media">
+        <img src="02.jpg" alt="Saída de praia longa de tricô" loading="lazy">
+        <div class="num"><small>Nº</small><b>4</b></div>
+      </div>
+      <div class="body">
+        <h2>Saída de praia longa de tricô</h2>
+        <p>Vestido de tricô para usar por cima do biquíni, na praia ou na piscina. Tamanho único (38 ao 42). Nota 4,6 e mais de 7 mil vendidos.</p>
+        <ul class="specs"><li>Tricô</li><li>Tamanho único</li><li>Praia e piscina</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956ydVxAGxj-V2Def/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="5" data-k="relogio smartwatch feminino inteligente">
+      <div class="media">
+        <img src="01.jpg" alt="Smartwatch feminino delicado" loading="lazy">
+        <div class="num"><small>Nº</small><b>5</b></div>
+      </div>
+      <div class="body">
+        <h2>Smartwatch feminino delicado</h2>
+        <p>Relógio inteligente para pulso fino, resistente à água, com vários mostradores. Nota 4,9 e mais de 26 mil vendidos.</p>
+        <ul class="specs"><li>Resistente à água</li><li>Vários mostradores</li><li>Pulso fino</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yRAFLy1V-EiMnN/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="6" data-k="conjunto azul frente unica short saia drapeado">
+      <div class="media">
+        <img src="10.jpg" alt="Conjunto azul frente única com short-saia" loading="lazy">
+        <div class="num"><small>Nº</small><b>6</b></div>
+      </div>
+      <div class="body">
+        <h2>Conjunto azul frente única com short-saia</h2>
+        <p>Blusa frente única drapeada com short-saia, tamanho único do 36 ao 42. Nota 4,6 e mais de 17 mil vendidos.</p>
+        <ul class="specs"><li>Frente única</li><li>Short-saia</li><li>36 ao 42</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956ygUxDnUH-rlspi/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="7" data-k="escova drenagem linfatica rosto corpo">
+      <div class="media">
+        <img src="11.jpg" alt="Escova de drenagem para rosto e corpo" loading="lazy">
+        <div class="num"><small>Nº</small><b>7</b></div>
+      </div>
+      <div class="body">
+        <h2>Escova de drenagem para rosto e corpo</h2>
+        <p>Escova para massagem de drenagem no rosto e no corpo. Nota 4,7 e mais de 35 mil vendidos.</p>
+        <ul class="specs"><li>Rosto e corpo</li><li>Massagem</li><li>Drenagem</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956ynMgxsYy-8PeN8/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="8" data-k="vestido longo amarelo gola alta costas nua laco">
+      <div class="media">
+        <img src="12.jpg" alt="Vestido longo amarelo de gola alta" loading="lazy">
+        <div class="num"><small>Nº</small><b>8</b></div>
+      </div>
+      <div class="body">
+        <h2>Vestido longo amarelo de gola alta</h2>
+        <p>Vestido longo de verão, gola alta e costas nuas com laço. Nota 4,8 e mais de 14 mil vendidos.</p>
+        <ul class="specs"><li>Longo</li><li>Costas nuas</li><li>Gola alta</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yv25BXUt-YsML8/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="9" data-k="blusa frente unica acetinada gola alta drapeada amarela">
+      <div class="media">
+        <img src="09.jpg" alt="Blusa frente única acetinada" loading="lazy">
+        <div class="num"><small>Nº</small><b>9</b></div>
+      </div>
+      <div class="body">
+        <h2>Blusa frente única acetinada</h2>
+        <p>Blusa de gola alta drapeada e costas abertas, para trabalho ou festa. Nota 4,6 e mais de 26 mil vendidos.</p>
+        <ul class="specs"><li>Acetinada</li><li>Gola alta</li><li>Costas abertas</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yPwGjCkQ-o9aVY/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="10" data-k="oculos de sol oval tartaruga leopardo">
+      <div class="media">
+        <img src="06.jpg" alt="Óculos de sol oval tartaruga" loading="lazy">
+        <div class="num"><small>Nº</small><b>10</b></div>
+      </div>
+      <div class="body">
+        <h2>Óculos de sol oval tartaruga</h2>
+        <p>Óculos oval de armação tartaruga, com proteção UV400.</p>
+        <ul class="specs"><li>Oval</li><li>Tartaruga</li><li>UV400</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yBfLE5HL-G6832/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+    <article class="card" data-n="11" data-k="discos esfoliantes poros skincare pad">
+      <div class="media">
+        <img src="07.jpg" alt="Discos esfoliantes para poros (70 un.)" loading="lazy">
+        <div class="num"><small>Nº</small><b>11</b></div>
+      </div>
+      <div class="body">
+        <h2>Discos esfoliantes para poros (70 un.)</h2>
+        <p>Discos com AHA e BHA para a rotina de limpeza de pele. Mais de 650 vendidos.</p>
+        <ul class="specs"><li>70 discos</li><li>AHA e BHA</li><li>Poros</li></ul>
+        <a class="btn" href="https://vt.tiktok.com/ZS956yBBx1WxR-c8o54/" target="_blank" rel="noopener">Ver no TikTok Shop</a>
+      </div>
+    </article>
+  </main>
+  <p class="empty" id="empty">Não achei esse produto. Tenta outra palavra.</p>
+
+  <footer>
+    <strong>Links de afiliado:</strong> você paga o mesmo preço do TikTok Shop e a Lista da Malu recebe uma pequena comissão.<br>
+    A Malu é uma personagem criada com IA.
+  </footer>
+</div>
+<script>
+  const q=document.getElementById('q'), cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  q.addEventListener('input',()=>{
+    const v=norm(q.value.trim()); let shown=0;
+    cards.forEach(c=>{const ok=!v||norm(c.textContent+' '+c.dataset.k).includes(v);c.style.display=ok?'':'none';if(ok)shown++;});
+    empty.style.display=shown?'none':'block';
+  });
+</script>
+</body>
+</html>
